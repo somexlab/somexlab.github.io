@@ -1,5 +1,5 @@
 ---
-title: Now hiring! - 1 PhD
+title: Now hiring! - 1 PhD (closed)
 summary: <span style="color:#4284EB;">Read more</span>
 authors:
 #  - Mohandas
@@ -38,7 +38,7 @@ The candidate shall pick one of our research lines (e.g., rheology, advanced mic
 
 📅**Deadline for applications:** 16.10.2026\
 📅**Starting date:** To be decided\
-🔔**Status:** <span style="color:#F4320B;">Under review</span>
+🔔**Status:** <span style="color:#F4320B;">Closed</span>
 
 ---
 

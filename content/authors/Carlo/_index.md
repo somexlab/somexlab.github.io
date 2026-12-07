@@ -14,7 +14,7 @@ authors:
 superuser: false
 
 # Role/position
-role: MSc Student (Feb'26-Aug'26)
+role: MSc Student (Nov'26-Dec'26)
 
 # Organizations/Affiliations
 organizations:
@@ -64,7 +64,7 @@ email: ''
 # Organizational groups that you belong to (for People widget)
 #   Set this to `[]` or comment out if you are not using People widget.
 user_groups:
-  - Past Visitors
+  - Visitors
 ---
 
 <div style="text-align: justify;">
