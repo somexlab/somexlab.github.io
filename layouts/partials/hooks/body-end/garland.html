@@ -1,0 +1,40 @@
+<!-- Seasonal Christmas garland: shown automatically 21 Dec - 5 Jan (local time).
+     Preview any time by adding ?xmas=1 to a page URL. Remove this file (and static/media/xmas-garland.svg) to delete the feature. -->
+<style>
+  .xg { position:relative; width:100%; height:40px; overflow:hidden; pointer-events:none; z-index:1;
+        background:url('/media/xmas-garland.svg') repeat-x 0 0; }
+  body.dark .xg { filter:brightness(1.18) saturate(1.1); }
+  .xg-s { position:absolute; width:4px; height:4px; margin:-2px 0 0 -2px; border-radius:50%; background:#fff3b0;
+          box-shadow:0 0 5px 2px rgba(255,226,120,0.9); animation:xg-twinkle 2.4s ease-in-out infinite; }
+  @keyframes xg-twinkle { 0%,100% { opacity:1; } 50% { opacity:0.2; } }
+  @media (prefers-reduced-motion: reduce) { .xg-s { animation:none; } }
+</style>
+<script>
+  (function () {
+    function inSeason() {
+      try { if (/[?&]xmas=1\b/.test(location.search)) return true; } catch (e) {}
+      var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
+      return (m === 12 && day >= 21) || (m === 1 && day <= 5);
+    }
+    function sag(t) { return (1 - t) * (1 - t) * 8 + 2 * (1 - t) * t * 30 + t * t * 8; }
+    function build(g) {
+      var n = Math.ceil(window.innerWidth / 120), html = '';
+      for (var i = 0; i < n; i++) {
+        [0.14, 0.38, 0.62, 0.86].forEach(function (t, k) {
+          html += '<span class="xg-s" style="left:' + (i * 120 + t * 120) + 'px;top:' + sag(t).toFixed(1) +
+                  'px;animation-delay:' + (((i * 4 + k) * 0.53) % 2.4).toFixed(2) + 's"></span>';
+        });
+      }
+      g.innerHTML = html;
+    }
+    function init() {
+      if (!inSeason() || document.getElementById('xmas-garland')) return;
+      var g = document.createElement('div');
+      g.id = 'xmas-garland'; g.className = 'xg'; g.setAttribute('aria-hidden', 'true');
+      document.body.prepend(g);
+      build(g);
+      var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { build(g); }, 150); });
+    }
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+  })();
+</script>

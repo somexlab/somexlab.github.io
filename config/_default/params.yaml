@@ -137,9 +137,9 @@ ticker:
     - text: "📢 PhD position: Application closed"
       url: "/post/2026/26-09-25-job-ad/"
       newtab: true
-    - text: "🎉 SPARKHub certification"
-      url: "/post/2026/26-09-02-sparkhub/"
-      newtab: true
+    - text: "Seasons Greetings!🎄🎅🥂"
+      #url: "/post/2026/26-09-02-sparkhub/"
+      #newtab: true
     #- text: "🚨 New member alert"
     #  url: "/post/2026/26-10-01-vincenzo_welcome/"
     #  newtab: false
